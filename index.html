@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#030a1e">
+    <title>WFT Games</title>
+    <meta name="description" content="Play Breakanoid and explore 30 underwater levels in your browser.">
+    <link rel="canonical" href="https://wftgames.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WFT Games">
+    <meta property="og:description" content="Play Breakanoid and explore 30 underwater levels in your browser.">
+    <meta property="og:url" content="https://wftgames.github.io/">
+    <meta property="og:image" content="https://wftgames.github.io/breakanoid/share.jpg">
+    <meta property="og:image:alt" content="Breakanoid · Midnight Lagoon">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="gamepad.svg">
+    <link rel="preload" as="font" type="font/woff2" href="nunito-900.woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: Nunito;
+        font-weight: 900;
+        font-display: swap;
+        src: url("nunito-900.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Nunito;
+        font-weight: 800;
+        font-display: swap;
+        src: url("nunito-800.woff2") format("woff2");
+      }
+      :root {
+        --ink: #030a1e;
+        --aqua: #27f5df;
+        --ice: #9ad9ff;
+        color-scheme: dark;
+        background: var(--ink);
+        color: #fff;
+        font: 800 100%/1.25 Nunito, system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(90vw, max(102svh, 640px), 1050px);
+        container-type: inline-size;
+      }
+      h1, h2, p { margin: 0; }
+      h1 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: .32em;
+        font-size: 10.35cqw;
+        line-height: 1.12;
+        font-weight: 900;
+        margin: 4.7cqw 0 5.4cqw;
+        white-space: nowrap;
+      }
+      h1 img { width: 1.29em; height: auto; }
+      h1 span span { color: var(--aqua); }
+      .game {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        margin-bottom: 9.8cqw;
+        border-radius: 3.3cqw;
+      }
+      .cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 3.3cqw;
+        box-shadow: 0 1.6cqw 3.5cqw #0005;
+      }
+      .details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2cqw;
+        margin-top: 3.5cqw;
+      }
+      h2 { font-size: 5.55cqw; font-weight: 900; line-height: 1.1; }
+      p { color: var(--ice); font-size: 3.02cqw; margin-top: .45cqw; }
+      .play {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        min-width: 30.4cqw;
+        min-height: 2.28em;
+        gap: .48em;
+        border-radius: 1em;
+        background: var(--aqua);
+        color: var(--ink);
+        font-size: 3.84cqw;
+        font-weight: 900;
+        transition: background-color .15s, transform .15s;
+      }
+      .play svg { width: 1em; height: 1em; }
+      .game:focus-visible { outline: 3px solid var(--aqua); outline-offset: 9px; }
+      .game:is(:hover,:focus-visible) .play { background: #84fff1; transform: translateY(-2px); }
+      .game:active .play { transform: translateY(1px); }
+      @container (max-width: 600px) {
+        h1 { font-size: 11.6cqw; margin: 9cqw 0; }
+        .cover { border-radius: 4.5cqw; }
+        .details { flex-direction: column; text-align: center; gap: 6cqw; margin-top: 6cqw; }
+        h2 { font-size: clamp(1.8rem, 8.5cqw, 2.5rem); }
+        p { font-size: clamp(1rem, 4.45cqw, 1.3rem); margin-top: 1.8cqw; }
+        .play { width: 100%; font-size: 1.375rem; min-height: 2.6em; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .play { transition: none; }
+        .game:is(:hover,:focus-visible,:active) .play { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>
+        <img src="gamepad.svg" width="140" height="90" alt="">
+        <span>WFT <span>Games</span></span>
+      </h1>
+      <a class="game" href="./breakanoid/" aria-label="Play Breakanoid · Midnight Lagoon">
+        <img class="cover" src="./breakanoid/share.jpg" alt="Breakanoid · Midnight Lagoon" width="1200" height="630" fetchpriority="high">
+        <div class="details">
+          <div>
+            <h2>Breakanoid</h2>
+            <p>Smash bricks across 30 underwater levels.</p>
+          </div>
+          <span class="play">
+            <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+              <path d="M4 4.5C4 1.3 7-.1 9.6 1.4L37 17.1a3.3 3.3 0 0 1 0 5.8L9.6 38.6C7 40.1 4 38.7 4 35.5Z"/>
+            </svg>
+            Play now
+          </span>
+        </div>
+      </a>
+    </main>
+  </body>
+</html>
